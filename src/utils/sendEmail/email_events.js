@@ -30,3 +30,11 @@ emailEmitter.on('sendPasswordOTP', async ({ email, userName, otp }) => {
     });
     console.log("email sent")
 });
+
+emailEmitter.on('sendEmail', ({ name, otp, email }) => {
+    sendEmail({
+        to: email,
+        subject: "Your confirmation code",
+        html: template(otp, name)
+    });
+});

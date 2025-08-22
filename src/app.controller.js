@@ -8,11 +8,12 @@ const startApp=async(app,express)=>{
     const port=process.env.PORT
     app.use(express.json())
     await connectDB();
+    app.use("/uploads",express.static("./uploads"));
     app.use("/user",userRouter);
     app.use("/auth",authRouter);
     app.use("/message",messageRouter);
 
-   app.use((err, req, res, next) => {  //control error
+   app.use((err, req, res, next) => {  
     return res.status(err.cause||500).json({ errMsg: err.message, status: err.cause||500, stack: err.stack })
 })
 
